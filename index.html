@@ -1,768 +1,338 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ce gătim azi?? — Frigiderul Virtual & Idei Rapide</title>
-  <style>
-    :root {
-      --bg: #fffaf5;
-      --card: #ffffff;
-      --text: #1f1a17;
-      --muted: #6b5e55;
-      --primary:#15803d ;
-      --primary-hover: #9a3412;
-      --accent:#16a34a ;
-      --soft: #ffedd5;
-      --border: #fed7aa;
-      --success: #15803d;
-      --success-bg: #dcfce7;
-      --shadow: 0 12px 30px -15px rgba(194, 65, 12, 0.25);
-    }
-    body.dark {
-      --bg: #161210;
-      --card: #221c18;
-      --text: #f5efe6;
-      --muted: #b8aba0;
-      --primary: #16a34a;
-      --primary-hover: #f97316;
-      --accent: #fb923c;
-      --soft: #33241b;
-      --border: #4a3527;
-      --success: #4ade80;
-      --success-bg: #143321;
-      --shadow: 0 12px 30px -15px rgba(0, 0, 0, 0.6);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      transition: background 0.25s, color 0.25s;
-    }
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 18px 16px 48px;
-    }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      gap: 10px;
-    }
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--soft);
-      color: var(--primary);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13px;
-      border: 1px solid var(--border);
-    }
-    .theme-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 13px;
-    }
-    header.hero {
-      background: linear-gradient(135deg, #9a3412 0%, #15803d 55%, #16a34a 100%);
-      color: #ffffff;
-      border-radius: 22px;
-      padding: 28px 24px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-    header.hero h1 {
-      margin: 0 0 8px;
-      font-size: 32px;
-      letter-spacing: -0.5px;
-    }
-    header.hero p {
-      margin: 0 0 16px;
-      font-size: 15px;
-      opacity: 0.95;
-      max-width: 640px;
-    }
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .hero-badges span {
-      background: rgba(255, 255, 255, 0.18);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .share-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow);
-    }
-    .share-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .share-btn {
-      border: 1px solid var(--border);
-      background: var(--soft);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow);
-    }
-    .panel-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .panel-header h2 {
-      margin: 0;
-      font-size: 20px;
-    }
-    .ing-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .count-badge {
-      background: var(--soft);
-      color: var(--primary);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .clear-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 5px 10px;
-      border-radius: 10px;
-      font-size: 12px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .ing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-      gap: 10px;
-    }
-    .ing-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-      text-align: left;
-    }
-    .ing-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-      transform: translateY(-1px);
-    }
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .filter-btn {
-      padding: 8px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .filter-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-    .surprise-btn {
-      padding: 10px 18px;
-      border-radius: 14px;
-      border: none;
-      background: linear-gradient(135deg, #d97706, #b45309);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      box-shadow: 0 6px 16px -6px rgba(217, 119, 6, 0.6);
-    }
-    .recipes-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
-    }
-    .recipe-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow);
-    }
-    .recipe-card.highlight {
-      border: 2.5px solid #d97706;
-      animation: pulse 0.8s ease;
-    }
-    @keyframes pulse {
-      0% { transform: scale(0.98); }
-      50% { transform: scale(1.02); }
-      100% { transform: scale(1); }
-    }
-    .recipe-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      gap: 8px;
-    }
-    .recipe-tag {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--soft);
-      color: var(--primary);
-    }
-    .match-pill {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--success-bg);
-      color: var(--success);
-    }
-    .recipe-card h3 {
-      margin: 4px 0 8px;
-      font-size: 18px;
-    }
-    .ing-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 10px 0;
-    }
-    .ing-chip {
-      font-size: 12px;
-      padding: 3px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-    }
-    .ing-chip.have {
-      background: var(--success-bg);
-      color: var(--success);
-      border-color: transparent;
-      font-weight: 600;
-    }
-    .recipe-steps {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin: 8px 0 14px;
-    }
-    .recipe-actions {
-      display: flex;
-      gap: 8px;
-    }
-    .btn-wa {
-      flex: 1;
-      text-align: center;
-      padding: 9px 12px;
-      border-radius: 11px;
-      background: #15803d;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 13px;
-    }
-    .btn-copy {
-      padding: 9px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--soft);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .support-box {
-      margin-top: 28px;
-      padding: 22px;
-      border-radius: 20px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-    .paypal-btn {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 12px 24px;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 14px;
-      text-decoration: none;
-    }
-    details {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-top: 12px;
-      font-size: 13.5px;
-    }
-    details summary {
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1f1a17;
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 99;
-      display: none;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ce gătim azi?? — Frigider Virtual & Idei Rapide</title>
+<style>
+  :root {
+    --bg: #f6faf7;
+    --card: #ffffff;
+    --text: #18261d;
+    --muted: #526659;
+    --border: #d9e6dd;
+    --primary: #15803d;
+    --primary-2: #16a34a;
+    --accent: #ea580c;
+    --soft: #eaf5ee;
+  }
+  body.dark {
+    --bg: #0f1712;
+    --card: #16221b;
+    --text: #edf7f0;
+    --muted: #9eb5a6;
+    --border: #26382d;
+    --soft: #1d2e24;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 18px 16px 48px; position: relative; z-index: 1; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .pill { background: var(--soft); color: var(--primary); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; border: 1px solid var(--border); }
+  .btn-sm { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 13px; }
+  .hero { margin-bottom: 18px; border-radius: 20px; overflow: hidden; box-shadow: 0 18px 40px -24px rgba(21,128,61,.5); border: 1px solid var(--border); background: #14532d; }
+  .hero img { display: block; width: 100%; height: auto; }
+  .bar { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .share-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .share-btns a, .share-btns button { text-decoration: none; background: var(--soft); color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 20px; }
+  .box-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .box-head h2 { margin: 0; font-size: 18px; }
+  .ing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 9px; }
+  .ing-btn { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-weight: 600; font-size: 13.5px; cursor: pointer; text-align: left; }
+  .ing-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+  .flt { padding: 8px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 600; font-size: 13.5px; cursor: pointer; }
+  .flt.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-surprise { margin-left: auto; background: var(--accent); color: #fff; border: none; padding: 9px 16px; border-radius: 12px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+  .recipes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .rcard { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .rcard.locked { border-style: dashed; background: linear-gradient(180deg, var(--card), var(--soft)); }
+  .rtop { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+  .rtime { background: var(--soft); color: var(--primary); padding: 4px 9px; border-radius: 8px; }
+  .rmatch { background: #fef3c7; color: #92400e; padding: 4px 9px; border-radius: 8px; }
+  .rcard h3 { margin: 6px 0; font-size: 16.5px; }
+  .rtags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+  .rtag { font-size: 11.5px; padding: 3px 8px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg); }
+  .rtag.have { background: #dcfce7; color: #166534; border-color: #86efac; font-weight: 700; }
+  .rdesc { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .ractions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ractions a, .ractions button { flex: 1; text-align: center; text-decoration: none; padding: 8px 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; border: 1px solid var(--border); background: var(--soft); color: var(--primary); }
+  .vip-box { background: linear-gradient(135deg, #14532d, #15803d); color: #fff; border-radius: 20px; padding: 22px; margin: 26px 0 18px; text-align: center; }
+  .vip-box h2 { margin: 0 0 8px; font-size: 20px; }
+  .vip-box p { margin: 0 auto 16px; max-width: 640px; font-size: 14px; opacity: .95; }
+  .btn-pp { display: inline-block; background: #facc15; color: #18261d; padding: 12px 22px; border-radius: 12px; font-weight: 800; font-size: 14.5px; text-decoration: none; margin-bottom: 14px; }
+  .code-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .code-row input { padding: 9px 12px; border-radius: 10px; border: none; font-size: 14px; width: 190px; }
+  .code-row button { padding: 9px 14px; border-radius: 10px; border: none; background: #0f1712; color: #fff; font-weight: 700; cursor: pointer; }
+  details { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px 16px; margin-bottom: 10px; }
+  summary { font-weight: 700; cursor: pointer; font-size: 14px; }
+  details p { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+  footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 18px; }
+</style>
 </head>
 <body>
-  <div aria-hidden="true" style="position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; opacity: 0.14; font-size: 28px; user-select: none;">
-    <span style="position: absolute; top: 14%; left: 3%; transform: rotate(-14deg);">🍳</span>
-    <span style="position: absolute; top: 28%; right: 4%; transform: rotate(12deg);">🥕</span>
-    <span style="position: absolute; top: 47%; left: 2.5%; transform: rotate(10deg);">🧀</span>
-    <span style="position: absolute; top: 63%; right: 3.5%; transform: rotate(-12deg);">🍲</span>
-    <span style="position: absolute; top: 79%; left: 4%; transform: rotate(-8deg);">🥖</span>
-    <span style="position: absolute; top: 88%; right: 5%; transform: rotate(15deg);">🌿</span>
+<div aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:.13;font-size:28px;user-select:none;">
+  <span style="position:absolute;top:14%;left:3%;transform:rotate(-12deg);">🍳</span>
+  <span style="position:absolute;top:29%;right:4%;transform:rotate(14deg);">🥕</span>
+  <span style="position:absolute;top:48%;left:2.5%;transform:rotate(10deg);">🧀</span>
+  <span style="position:absolute;top:64%;right:3.5%;transform:rotate(-10deg);">🍲</span>
+  <span style="position:absolute;top:80%;left:4%;transform:rotate(-8deg);">🥖</span>
+  <span style="position:absolute;top:89%;right:5%;transform:rotate(12deg);">🌿</span>
+</div>
+
+<div class="wrap">
+  <div class="topbar">
+    <span class="pill" id="statusPill">🥗 18 rețete gratuite + 24 Colecția Extinsă</span>
+    <button class="btn-sm" onclick="toggleDark()">🌙 Mod Întunecat</button>
   </div>
 
-  <div class="container">
-    <div class="topbar">
-      <div class="brand-pill">🍳 Frigider Virtual • Idei Rapide</div>
-      <button type="button" class="theme-btn" id="themeToggle">🌙 Mod Întunecat</button>
+  <header class="hero">
+    <img src="banner-gatim.jpg" alt="Ce gătim azi?? — Frigider Virtual & Idei Rapide">
+  </header>
+
+  <div class="bar">
+    <strong>📤 Trimite ideea mai departe:</strong>
+    <div class="share-btns">
+      <a href="https://api.whatsapp.com/send?text=Nu%20stii%20ce%20sa%20gatesti%20azi%3F%20Vezi%20Frigiderul%20Virtual%3A%20https%3A%2F%2Fce-gatim-azi.vercel.app" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fce-gatim-azi.vercel.app" target="_blank" rel="noopener">Facebook</a>
+      <button type="button" onclick="copyPageLink(this)">🔗 Copiază link</button>
     </div>
+  </div>
 
-    <!-- Hero Banner -->
-  <header style="margin-bottom: 22px; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 40px -24px rgba(21, 128, 61, 0.5); border: 1px solid var(--border); background: #14532d;">
-  <img src="banner-gatim.jpg" alt="Ce gătim azi?? — Frigider Virtual & Idei Rapide" style="display: block; width: 100%; height: auto;">
-</header>
-
-    <!-- Share Bar -->
-    <div class="share-bar">
-      <strong style="font-size: 13.5px;">📤 Trimite ideea mai departe:</strong>
-      <div class="share-buttons">
-        <a class="share-btn" id="shareWa" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="share-btn" id="shareFb" target="_blank" rel="noopener">Facebook</a>
-        <button type="button" class="share-btn" id="copyPageBtn">🔗 Copiază link</button>
+  <section class="box">
+    <div class="box-head">
+      <h2>🧊 Ce ai acum în frigider sau cămară?</h2>
+      <div>
+        <span class="pill" id="selCount">0 selectate</span>
+        <button class="btn-sm" onclick="resetIng()">Resetează</button>
       </div>
     </div>
+    <div class="ing-grid" id="ingGrid"></div>
+  </section>
 
-    <!-- Frigider Virtual -->
-    <section class="panel">
-      <div class="panel-header">
-        <h2>🧊 Ce ai acum în frigider sau cămară?</h2>
-        <div class="ing-actions">
-          <span class="count-badge" id="selectedCount">0 selectate</span>
-          <button type="button" class="clear-btn" id="clearIngBtn">Resetează</button>
+  <div class="filters">
+    <button class="flt active" onclick="setFilter('all', this)">🍽️ Toate rețetele (42)</button>
+    <button class="flt" onclick="setFilter('rapid', this)">⚡ Gata în 15 min</button>
+    <button class="flt" onclick="setFilter('post', this)">🌱 De post</button>
+    <button class="flt" onclick="setFilter('buget', this)">💰 Buget mic</button>
+    <button class="btn-surprise" onclick="surpriseMe()">🎲 Surprinde-mă!</button>
+  </div>
+
+  <div class="recipes-grid" id="recipesGrid"></div>
+
+  <section class="vip-box" id="vipSection">
+    <h2>🔓 Deblochează Colecția Extinsă (+24 Rețete Tradiționale & de Weekend)</h2>
+    <p>Primele 18 rețete sunt complet gratuite. Pentru a debloca instant toate cele 42 de rețete (ciorbe, sarmale, fripturi, deserturi de casă și listele complete pe WhatsApp), achită 3 EUR prin PayPal — primești deblocarea automată imediat după plată!</p>
+    <a class="btn-pp" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=Danielnicuujica@gmail.com&item_name=Ce+gatim+azi+Colectia+Extinsa&amount=3.00&currency_code=EUR&return=https://ce-gatim-azi.vercel.app/?cod=BUCATAR80X" target="_blank" rel="noopener">
+      🍲 Deblochează toate cele 42 de rețete — 3 EUR (PayPal)
+    </a>
+    <div class="code-row">
+      <input type="text" id="vipCodeInput" placeholder="Introdu codul de acces">
+      <button type="button" onclick="unlockWithCode()">Activează</button>
+    </div>
+  </section>
+
+  <details>
+    <summary>ℹ️ Despre Ce gătim azi??</summary>
+    <p>Ce gătim azi?? este un instrument culinar simplu în limba română care te ajută să găsești rapid idei de mâncare pornind de la ingredientele pe care le ai deja în frigider sau cămară, reducând risipa alimentară.</p>
+  </details>
+
+  <details>
+    <summary>🔒 Politica de confidențialitate & GDPR</summary>
+    <p>Nu colectăm date personale și nu folosim cookie-uri de urmărire publicitară. Ingredientele selectate, tema aleasă și starea deblocării Colecției Extinse se păstrează exclusiv local în memoria browserului tău (localStorage). Plățile sunt procesate securizat prin PayPal.</p>
+  </details>
+
+  <footer>© Ce gătim azi?? • Idei practice de bucătărie pentru România & Diaspora</footer>
+</div>
+
+<script>
+const INGS = [
+  {id:"ou",n:"🥚 Ouă"},{id:"cartofi",n:"🥔 Cartofi"},{id:"pui",n:"🍗 Piept de pui"},
+  {id:"branza",n:"🧀 Brânză / Telemea"},{id:"rosii",n:"🍅 Roșii"},{id:"ceapa",n:"🧅 Ceapă"},
+  {id:"usturoi",n:"🧄 Usturoi"},{id:"paste",n:"🍝 Paste"},{id:"orez",n:"🍚 Orez"},
+  {id:"ciuperci",n:"🍄 Ciuperci"},{id:"dovlecel",n:"🥒 Dovlecel"},{id:"ardei",n:"🫑 Ardei gras"},
+  {id:"fasole",n:"🫘 Fasole boabe"},{id:"ton",n:"🐟 Conservă de ton"},{id:"smantana",n:"🥛 Smântână"},
+  {id:"malai",n:"🌾 Făină / Mălai"},{id:"paine",n:"🥖 Pâine / Lipie"},{id:"varza",n:"🥬 Varză"}
+];
+
+const RECIPES = [
+  {free:true,t:"Omletă țărănească la tigaie",time:"12 min",tags:["rapid","buget"],ing:["ou","branza","rosii","ceapa"],desc:"Călește ceapa tocată 2 minute, adaugă ouăle bătute cu brânză rasă și servește cu roșii proaspete."},
+  {free:true,t:"Cartofi țărănești cu usturoi și boia",time:"25 min",tags:["post","buget"],ing:["cartofi","ceapa","usturoi","ardei"],desc:"Fierbe cartofii cuburi 10 min, apoi rumenește-i în tigaie cu ceapă, ardei, usturoi zdrobit și boia dulce."},
+  {free:true,t:"Tocăniță rapidă de ciuperci cu mămăliguță",time:"20 min",tags:["post","buget"],ing:["ciuperci","ceapa","usturoi","rosii","malai"],desc:"Călește ceapa și ciupercile feliate, adaugă roșii cuburi și usturoi; servește lângă o mămăligă caldă."},
+  {free:true,t:"Paste rapide cu ton, roșii și usturoi",time:"15 min",tags:["rapid"],ing:["paste","ton","rosii","usturoi"],desc:"Fierbe pastele, încălzește tonul cu roșii cuburi și usturoi 4 minute și amestecă totul cu verdeață."},
+  {free:true,t:"Fasole bătută de post cu ceapă prăjită",time:"15 min",tags:["rapid","post","buget"],ing:["fasole","usturoi","ceapa"],desc:"Pasează fasolea fiartă cu usturoi pisat, ulei și sare, apoi pune deasupra ceapă călită cu boia."},
+  {free:true,t:"Varză călită de post cu cimbru",time:"35 min",tags:["post","buget"],ing:["varza","ceapa","rosii","ardei"],desc:"Călește ceapa și ardeiul, adaugă varza fideluță, roșii cuburi, cimbru și foi de dafin până scade."},
+  {free:true,t:"Bulz rapid la cuptor (Mămăligă cu brânză și ou)",time:"25 min",tags:["buget"],ing:["malai","branza","smantana","ou"],desc:"Așază straturi de mămăligă caldă cu telemea și smântână, sparge un ou deasupra și rumenește 12 min."},
+  {free:true,t:"Salată orientală cu cartofi și ouă",time:"20 min",tags:["buget"],ing:["cartofi","ou","ceapa","rosii"],desc:"Taie cartofii fierți cuburi, adaugă ouă fierte, ceapă roșie, roșii, ulei, oțet și sare."},
+  {free:true,t:"Dovlecei rumeniți cu mujdei de usturoi",time:"20 min",tags:["post","buget"],ing:["dovlecel","malai","usturoi"],desc:"Taie dovlecelul rondele, trece-l prin făină/mălai, rumenește-l și servește-l cu mujdei."},
+  {free:true,t:"Lipie crocantă cu pui, brânză și legume",time:"12 min",tags:["rapid"],ing:["paine","pui","branza","rosii","ardei"],desc:"Umple o lipie cu fâșii de pui, brânză rasă, roșii și ardei și rumenește-o 2 min pe fiecare parte."},
+  {free:true,t:"Frigănele (pâine cu ou) și telemea",time:"10 min",tags:["rapid","buget"],ing:["paine","ou","branza"],desc:"Trece feliile de pâine prin ou bătut, rumenește-le 2 minute în tigaie și servește cu telemea."},
+  {free:true,t:"Salată cu ton, fasole boabe și ceapă",time:"10 min",tags:["rapid"],ing:["ton","fasole","ceapa","rosii"],desc:"Amestecă tonul scurs cu fasole fiartă, ceapă roșie fină, roșii cuburi, ulei și lămâie."},
+  {free:true,t:"Supă de roșii cu paste mici",time:"25 min",tags:["post","buget"],ing:["rosii","ceapa","paste","usturoi"],desc:"Fierbe roșiile pasate cu ceapă și usturoi, adaugă paste mici și busuioc proaspăt la final."},
+  {free:true,t:"Salată de varză cu roșii și crutoane",time:"10 min",tags:["rapid","post","buget"],ing:["varza","rosii","paine","usturoi"],desc:"Freacă varza tocată fin cu sare și ulei, adaugă roșii cuburi și crutoane frecate cu usturoi."},
+  {free:true,t:"Sandviș cald gratinat cu ton și brânză",time:"10 min",tags:["rapid"],ing:["paine","ton","branza","rosii"],desc:"Pune pe pâine ton, o felie de roșie și brânză rasă și rumenește 5 minute la cuptor."},
+  {free:true,t:"Tocăniță de cartofi cu ardei (de post)",time:"30 min",tags:["post","buget"],ing:["cartofi","ceapa","ardei","usturoi","rosii"],desc:"Călește ceapa și ardeiul, adaugă cartofii cuburi, roșiile și apă; la final pune usturoi."},
+  {free:true,t:"Orez dulce cremos cu ou și smântână",time:"25 min",tags:["rapid","buget"],ing:["orez","ou","smantana"],desc:"Fierbe orezul până devine cremos, adaugă un gălbenuș frecat cu smântână și scorțișoară."},
+  {free:true,t:"Clătite rapide cu brânză dulce",time:"20 min",tags:["rapid","buget"],ing:["malai","ou","branza","smantana"],desc:"Prepară aluat subțire din făină, ouă și apă minerală; umple clătitele cu brânză și smântână."},
+  {free:false,t:"Sarmale rapide în foi de varză",time:"55 min",tags:["buget"],ing:["varza","orez","pui","ceapa","rosii"],desc:"Călește ceapa cu orezul și pieptul de pui tocat, rulează sarmalele în foi de varză și fierbe-le în sos de roșii."},
+  {free:false,t:"Ciorbă de pui acrită cu smântână și ou",time:"45 min",tags:["buget"],ing:["pui","ceapa","ardei","smantana","ou"],desc:"Fierbe pieptul de pui cubulețe cu ceapă și ardei, apoi drege ciorba la final cu gălbenuș și smântână."},
+  {free:false,t:"Ardei umpluți cu orez și ciuperci (de post)",time:"45 min",tags:["post","buget"],ing:["ardei","orez","ciuperci","ceapa","rosii"],desc:"Umple ardeii grași cu amestec călit de orez, ciuperci tocate, ceapă și roșii și fierbe-i în sos de roșii."},
+  {free:false,t:"Ostropel de pui cu usturoi și mămăliguță",time:"30 min",tags:["buget"],ing:["pui","usturoi","rosii","malai"],desc:"Rumenește bucățile de pui, adaugă sos de roșii, usturoi pisat și dafin; servește cu mămăligă caldă."},
+  {free:false,t:"Ciorbă de fasole boabe de post cu tarhon",time:"40 min",tags:["post","buget"],ing:["fasole","ceapa","ardei","rosii"],desc:"Fierbe fasolea cu ceapă, ardei și roșii cuburi, condimentează cu cimbru și tarhon și servește cu ceapă roșie."},
+  {free:false,t:"Musaca de cartofi și dovlecei la cuptor",time:"45 min",tags:["buget"],ing:["cartofi","dovlecel","ou","smantana","branza"],desc:"Așază straturi de cartofi și dovlecei feliați, toarnă ou bătut cu smântână și brânză și coace 30 minute."},
+  {free:false,t:"Pilaf cremos cu piept de pui și ciuperci",time:"30 min",tags:["buget"],ing:["orez","pui","ciuperci","ceapa"],desc:"Călește ceapa, ciupercile și puiul, adaugă orezul spălat și apă caldă (1:3) și fierbe acoperit la foc mic."},
+  {free:false,t:"Ciuperci umplute cu brânză și usturoi la cuptor",time:"25 min",tags:["rapid"],ing:["ciuperci","branza","usturoi","smantana"],desc:"Toacă codițele ciupercilor cu usturoi, brânză și smântână, umple pălăriile și coace-le 15 minute."},
+  {free:false,t:"Ghiveci de legume la cuptor (de post)",time:"45 min",tags:["post","buget"],ing:["cartofi","dovlecel","ardei","rosii","ceapa","usturoi"],desc:"Taie toate legumele cuburi mari, stropește-le cu ulei și cimbru și lasă-le la cuptor până se rumenesc."},
+  {free:false,t:"Paste cremoase cu pui, ciuperci și smântână",time:"20 min",tags:["rapid"],ing:["paste","pui","ciuperci","smantana","usturoi"],desc:"Rumenește fâșiile de pui și ciupercile cu usturoi, adaugă smântâna și pastele fierte 2 minute pe foc mic."},
+  {free:false,t:"Cartofi copți umpluți cu brânză și smântână",time:"40 min",tags:["buget"],ing:["cartofi","branza","smantana","usturoi"],desc:"Coace cartofii întregi în coajă, crestează-i și umple-i cu brânză rasă, smântână și usturoi."},
+  {free:false,t:"Papanași rapizi la tigaie cu brânză",time:"20 min",tags:["rapid","buget"],ing:["branza","ou","malai","smantana"],desc:"Amestecă brânza cu ou și făină, formează gogoșele, rumenește-le și servește-le cu smântână."},
+  {free:false,t:"Frittata (omletă la cuptor) cu cartofi și ardei",time:"25 min",tags:["buget"],ing:["ou","cartofi","ardei","ceapa","branza"],desc:"Călește cartofii tăiați subțire cu ceapă și ardei, toarnă ouăle bătute cu brânză și coace 12 minute."},
+  {free:false,t:"Chifteluțe de dovlecei cu brânză și usturoi",time:"25 min",tags:["buget"],ing:["dovlecel","ou","branza","malai","usturoi"],desc:"Stoarce dovlecelul ras, amestecă-l cu ou, brânză, făină/mălai și usturoi și rumenește chifteluțele."},
+  {free:false,t:"Mâncare de fasole cu pui și sos de roșii",time:"30 min",tags:["buget"],ing:["fasole","pui","ceapa","rosii","usturoi"],desc:"Călește ceapa și carnea cubulețe, adaugă fasolea fiartă, sos de roșii, usturoi și cimbru."},
+  {free:false,t:"Supă cremă de ciuperci cu crutoane",time:"25 min",tags:["post","buget"],ing:["ciuperci","cartofi","ceapa","usturoi","paine"],desc:"Fierbe ciupercile cu un cartof, ceapă și usturoi, pasează-le fin și servește cu crutoane."},
+  {free:false,t:"Găluște din cartofi cu pesmet rumenit",time:"30 min",tags:["buget"],ing:["cartofi","malai","ou"],desc:"Prepară aluatul din cartofi fierți pasați, făină și un ou, fierbe găluștele și tăvălește-le prin pesmet."},
+  {free:false,t:"Piept de pui la tigaie în sos de smântână și usturoi",time:"20 min",tags:["rapid"],ing:["pui","smantana","usturoi","malai"],desc:"Rumenește feliile de pui trecute prin puțină făină, apoi adaugă smântână și usturoi pisat 4 minute."},
+  {free:false,t:"Tocăniță de dovlecei cu roșii și mărar",time:"25 min",tags:["post","buget"],ing:["dovlecel","rosii","ceapa","usturoi","smantana"],desc:"Călește ceapa și dovleceii cuburi, adaugă roșii și usturoi și drege la final cu verdeață."},
+  {free:false,t:"Orez sârbesc cu legume la cuptor (de post)",time:"35 min",tags:["post","buget"],ing:["orez","ardei","ceapa","rosii","ciuperci"],desc:"Călește legumele și ciupercile, adaugă orezul și apă caldă și dă tava la cuptor 20 de minute."},
+  {free:false,t:"Tigaie picantă de pui cu ardei și ceapă",time:"20 min",tags:["rapid"],ing:["pui","ardei","ceapa","rosii","usturoi"],desc:"Rumenește la foc iute fâșii de pui cu ardei gras, ceapă, usturoi și sos de roșii."},
+  {free:false,t:"Plăcintă rapidă la tigaie cu brânză și ceapă",time:"20 min",tags:["rapid","buget"],ing:["malai","branza","ceapa","smantana"],desc:"Întinde două foi simple din făină, apă și sare, umple-le cu brânză și coace-le în tigaia încinsă."},
+  {free:false,t:"Cartofi gratinați cu smântână și brânză",time:"40 min",tags:["buget"],ing:["cartofi","smantana","branza","usturoi"],desc:"Așază felii subțiri de cartofi într-un vas uns cu usturoi, toarnă smântână și brânză și coace 35 minute."},
+  {free:false,t:"Salată caldă de paste cu legume la tigaie",time:"18 min",tags:["rapid","post"],ing:["paste","dovlecel","ardei","ciuperci","usturoi"],desc:"Trage la tigaie dovlecelul, ardeiul și ciupercile cu usturoi și amestecă-le cu pastele calde."}
+];
+
+let selected = new Set();
+let curFilter = "all";
+let isUnlocked = localStorage.getItem("gatim_vip") === "1";
+
+const params = new URLSearchParams(window.location.search);
+if (params.get("cod") === "BUCATAR80X") {
+  isUnlocked = true;
+  localStorage.setItem("gatim_vip", "1");
+}
+
+function init() {
+  if (localStorage.getItem("gatim_dark") === "1") document.body.classList.add("dark");
+  if (isUnlocked) {
+    document.getElementById("statusPill").textContent = "✅ Colecția Extinsă Activă — Toate cele 42 de rețete sunt deblocate!";
+    document.getElementById("vipSection").style.display = "none";
+  }
+  const grid = document.getElementById("ingGrid");
+  grid.innerHTML = INGS.map(i => `<button type="button" class="ing-btn" id="ing_${i.id}" onclick="toggleIng('${i.id}')">${i.n}</button>`).join("");
+  renderRecipes();
+}
+
+function toggleIng(id) {
+  if (selected.has(id)) selected.delete(id); else selected.add(id);
+  document.getElementById("ing_" + id).classList.toggle("active");
+  document.getElementById("selCount").textContent = selected.size + " selectate";
+  renderRecipes();
+}
+
+function resetIng() {
+  selected.clear();
+  document.querySelectorAll(".ing-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("selCount").textContent = "0 selectate";
+  renderRecipes();
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll(".flt").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderRecipes();
+}
+
+function getFiltered() {
+  let list = RECIPES.filter(r => curFilter === "all" || r.tags.includes(curFilter));
+  return list.map(r => {
+    const have = r.ing.filter(x => selected.has(x)).length;
+    return { ...r, have, ratio: have / r.ing.length };
+  }).sort((a, b) => b.have - a.have || b.ratio - a.ratio);
+}
+
+function renderRecipes(highlightTitle = null) {
+  const list = getFiltered();
+  const ingMap = Object.fromEntries(INGS.map(i => [i.id, i.n]));
+  document.getElementById("recipesGrid").innerHTML = list.map(r => {
+    const unlocked = r.free || isUnlocked;
+    const tagsHtml = r.ing.map(id => `<span class="rtag ${selected.has(id) ? 'have' : ''}">${ingMap[id] || id}</span>`).join("");
+    if (unlocked) {
+      const missing = r.ing.filter(id => !selected.has(id)).map(id => ingMap[id] || id);
+      const waText = encodeURIComponent(`Rețetă: ${r.t}
+De cumpărat: ${missing.length ? missing.join(", ") : "Ai toate ingredientele în casă!"}
+Găsit pe: https://ce-gatim-azi.vercel.app`);
+      return `<article class="rcard" ${highlightTitle === r.t ? 'style="outline:3px solid #ea580c;"' : ''}>
+        <div>
+          <div class="rtop"><span class="rtime">⏱️ ${r.time}</span><span class="rmatch">${r.have}/${r.ing.length} în casă</span></div>
+          <h3>${r.t}</h3>
+          <div class="rtags">${tagsHtml}</div>
+          <p class="rdesc">${r.desc}</p>
         </div>
-      </div>
-      <div class="ing-grid" id="ingGrid"></div>
-    </section>
-
-    <!-- Filtre & Surprinde-ma -->
-    <div class="controls-row">
-      <div class="filters" id="filterBar">
-        <button type="button" class="filter-btn active" data-filter="toate">🍽️ Toate rețetele</button>
-        <button type="button" class="filter-btn" data-filter="rapid">⚡ Gata în 15 min</button>
-        <button type="button" class="filter-btn" data-filter="post">🌱 De post</button>
-        <button type="button" class="filter-btn" data-filter="buget">💰 Buget mic</button>
-      </div>
-      <button type="button" class="surprise-btn" id="surpriseBtn">🎲 Surprinde-mă!</button>
-    </div>
-
-    <!-- Rezultate Retete -->
-    <section class="recipes-grid" id="recipesGrid"></section>
-
-    <!-- PayPal Support -->
-    <div class="support-box">
-      <h3 style="margin: 0 0 6px; font-size: 18px;">Te-a salvat „Ce gătim azi??” din pana de idei?</h3>
-      <p style="margin: 0; font-size: 14px; color: var(--muted);">Aplicația este 100% gratuită și fără reclame agresive. Dacă îți este de folos, ne poți trimite o cafea prin PayPal.</p>
-      <a class="paypal-btn" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=Danielnicuujica@gmail.com&item_name=Sustinere+Ce+Gatim+Azi&amount=3.00&currency_code=EUR" target="_blank" rel="noopener">☕ Susține proiectul cu 3 EUR (PayPal)</a>
-    </div>
-
-    <!-- Despre & GDPR -->
-    <details>
-      <summary>ℹ️ Despre „Ce gătim azi??”</summary>
-      <p style="margin: 8px 0 0; color: var(--muted);">„Ce gătim azi??” este o unealtă practică pentru bucătăria de zi cu zi, gândită să te ajute să gătești cu ce ai deja în casă, să reduci risipa alimentară și să trimiți rapid lista de cumpărături pe WhatsApp.</p>
-    </details>
-    <details>
-      <summary>🔒 Politica de confidențialitate & GDPR</summary>
-      <p style="margin: 8px 0 0; color: var(--muted);">Nu colectăm date personale, adrese de e-mail sau cookie-uri de urmărire publicitară. Ingredientele selectate și preferința pentru modul luminos/întunecat funcționează exclusiv în browserul tău. Plățile voluntare sunt procesate securizat direct prin PayPal.</p>
-    </details>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
-    const INGREDIENTS = [
-      { id: "oua", label: "🥚 Ouă" },
-      { id: "cartofi", label: "🥔 Cartofi" },
-      { id: "pui", label: "🍗 Piept de pui" },
-      { id: "branza", label: "🧀 Brânză / Telemea" },
-      { id: "rosii", label: "🍅 Roșii" },
-      { id: "ceapa", label: "🧅 Ceapă" },
-      { id: "usturoi", label: "🧄 Usturoi" },
-      { id: "paste", label: "🍝 Paste" },
-      { id: "orez", label: "🍚 Orez" },
-      { id: "ciuperci", label: "🍄 Ciuperci" },
-      { id: "dovlecel", label: "🥒 Dovlecel" },
-      { id: "ardei", label: "🫑 Ardei gras" },
-      { id: "fasole", label: "🫘 Fasole boabe" },
-      { id: "ton", label: "🐟 Conservă de ton" },
-      { id: "smantana", label: "🥛 Smântână" },
-      { id: "faina", label: "🌾 Făină / Mălai" },
-      { id: "paine", label: "🍞 Pâine / Lipie" },
-      { id: "varza", label: "🥬 Varză" }
-    ];
-
-    const RECIPES = [
-{t:"Sarmale rapide în foi de varză (sau la cratiță)",time:"55 min",tags:["buget"],ing:["varza","orez","pui","ceapa","rosii"],desc:"Călește ceapa cu orezul și pieptul de pui tocat, rulează sarmalele în foi de varză murată sau opărită și fierbe-le la foc mic cu suc de roșii."},
-{t:"Ardei umpluți cu orez, ciuperci și legume (de post)",time:"45 min",tags:["post","buget"],ing:["ardei","orez","ciuperci","ceapa","rosii"],desc:"Umple ardeii grași cu un amestec călit de orez, ciuperci tocate, ceapă și roșii, apoi fierbe-i acoperiți în sos de roșii cu cimbru."},
-{t:"Ostropel de pui cu usturoi, roșii și mămăliguță",time:"30 min",tags:["buget"],ing:["pui","usturoi","rosii","malai"],desc:"Rumenește bucățile de pui, adaugă sos de roșii, usturoi pisat din belșug și o foaie de dafin; servește cu mămăligă caldă."},
-{t:"Ciorbă de fasole boabe de post cu ceapă roșie",time:"40 min",tags:["post","buget"],ing:["fasole","ceapa","ardei","rosii"],desc:"Fierbe fasolea cu ceapă, ardei și roșii cuburi, condimentează cu cimbru și tarhon sau leuștean și servește-o cu ceapă roșie."},
-{t:"Musaca rapidă de cartofi și dovlecei la cuptor",time:"45 min",tags:["buget"],ing:["cartofi","dovlecel","ou","smantana","branza"],desc:"Așază straturi de cartofi și dovlecei feliați, toarnă deasupra ou bătut cu smântână și brânză rasă și coace până se rumenește."},
-{t:"Orez cu lapte sau budincă dulce de orez cu ou",time:"25 min",tags:["rapid","buget"],ing:["orez","ou","smantana"],desc:"Fierbe orezul până devine cremos, adaugă un gălbenuș frecat cu smântână și puțin zahăr sau scorțișoară."},
-{t:"Frigănele (pâine prăjită cu ou) și telemea rasă",time:"10 min",tags:["rapid","buget"],ing:["paine","ou","branza"],desc:"Trece feliile de pâine prin ou bătut cu un praf de sare, rumenește-le 2 minute în tigaie și servește-le cu telemea și roșii."},
-{t:"Salată consistentă cu ton, fasole boabe și ceapă",time:"10 min",tags:["rapid"],ing:["ton","fasole","ceapa","rosii"],desc:"Amestecă tonul scurs cu fasole boabe fiartă, ceapă roșie tocată fin, roșii cuburi, ulei și zeamă de lămâie."},
-{t:"Ciuperci umplute cu brânză și usturoi la cuptor",time:"25 min",tags:["rapid"],ing:["ciuperci","branza","usturoi","smantana"],desc:"Scoate codițele ciupercilor, toacă-le cu usturoi, brânză și o lingură de smântână, umple pălăriile și coace-le 15 minute."},
-{t:"Ghiveci de legume la cuptor (de post)",time:"45 min",tags:["post","buget"],ing:["cartofi","dovlecel","ardei","rosii","ceapa","usturoi"],desc:"Taie toate legumele cuburi mari, stropește-le cu ulei, sare, piper și cimbru și lasă-le la cuptor până se rumenesc ușor."},
-{t:"Paste cremoase cu pui, ciuperci și smântână",time:"20 min",tags:["rapid"],ing:["paste","pui","ciuperci","smantana","usturoi"],desc:"Rumenește fâșiile de pui și ciupercile cu usturoi, adaugă smântâna și pastele fierte și amestecă 2 minute pe foc mic."},
-{t:"Cartofi copți umpluți cu brânză, smântână și usturoi",time:"40 min",tags:["buget"],ing:["cartofi","branza","smantana","usturoi"],desc:"Coace cartofii întregi în coajă, crestează-i la mijloc și umple-i cu brânză rasă, smântână și usturoi verde sau pisat."},
-{t:"Papanași rapizi la tigaie (gogoșele cu brânză)",time:"20 min",tags:["rapid","buget"],ing:["branza","ou","malai","smantana"],desc:"Amestecă brânza de vaci cu ou, făină și un praf de copt, formează biluțe și rumenește-le; servește-le cu smântână și dulceață."},
-{t:"Supă de roșii cu găluște sau paste mici",time:"25 min",tags:["post","buget"],ing:["rosii","ceapa","paste","usturoi"],desc:"Fierbe roșiile pasate cu ceapă și usturoi, adaugă paste mici și busuioc sau pătrunjel proaspăt la final."},
-{t:"Omletă la cuptor (Frittata) cu cartofi și ardei",time:"25 min",tags:["buget"],ing:["ou","cartofi","ardei","ceapa","branza"],desc:"Călește cartofii tăiați subțire cu ceapă și ardei, toarnă ouăle bătute cu brânză deasupra și lasă la cuptor 12 minute."},
-{t:"Chifteluțe de dovlecei cu brânză și usturoi",time:"25 min",tags:["buget"],ing:["dovlecel","ou","branza","malai","usturoi"],desc:"Rade dovlecelul și stoarce-l bine, amestecă-l cu ou, brânză rasă, făină/mălai și usturoi, apoi rumenește chifteluțele."},
-{t:"Salată de varză albă cu roșii și crutoane crocante",time:"10 min",tags:["rapid","post","buget"],ing:["varza","rosii","paine","usturoi"],desc:"Freacă varza tocată fin cu sare și ulei, adaugă roșii cuburi și pâine prăjită frecată cu puțin usturoi."},
-{t:"Mâncare de fasole cu cârnați sau piept de pui afumat",time:"30 min",tags:["buget"],ing:["fasole","pui","ceapa","rosii","usturoi"],desc:"Călește ceapa și carnea cubulețe, adaugă fasolea fiartă, sos de roșii, usturoi și cimbru și lasă să scadă 15 minute."},
-{t:"Sandviș cald gratinat cu ton, brânză și roșii",time:"10 min",tags:["rapid"],ing:["paine","ton","branza","rosii"],desc:"Pune pe felii de pâine ton amestecat cu o felie de roșie și brânză rasă deasupra și rumenește-le 5 minute la cuptor sau sandwich-maker."},
-{t:"Găluște cu prune sau gris cu lapte/smântână",time:"25 min",tags:["buget"],ing:["cartofi","malai","ou"],desc:"Prepară aluatul clasic din cartofi fierți pasați, făină/mălai și un ou, fierbe găluștele și tăvălește-le prin pesmet rumenit."},
-
-{t:"Ciorbă de perișoare (sau pui) acrită cu smântână",time:"45 min",tags:["buget"],ing:["pui","ceapa","ardei","smantana","ou"],desc:"Fierbe pieptul de pui tocat sau cubulețe cu ceapă și ardei, apoi drege ciorba la final cu gălbenuș bătut cu smântână și verdeață."},
-{t:"Varză călită de post cu cimbru și boia",time:"35 min",tags:["post","buget"],ing:["varza","ceapa","rosii","ardei"],desc:"Călește ceapa și ardeiul, adaugă varza tocată fideluță, roșii cuburi, cimbru și foi de dafin și lasă la înăbușit până scade."},
-{t:"Mămăliguță cu brânză și smântână la cuptor (Bulz)",time:"25 min",tags:["buget"],ing:["malai","branza","smantana","ou"],desc:"Așază straturi de mămăligă caldă cu telemea rasă și smântână într-un vas uns, sparge un ou deasupra și rumenește 12 minute."},
-{t:"Salată orientală cu cartofi, ouă și ceapă",time:"20 min",tags:["buget"],ing:["cartofi","ou","ceapa","rosii"],desc:"Taie cartofii fierți cuburi mari, adaugă ouă fierte, ceapă roșie solzișori, roșii, ulei, oțet și sare după gust."},
-{t:"Fasole bătută de post cu usturoi și ceapă prăjită",time:"15 min",tags:["rapid","post","buget"],ing:["fasole","usturoi","ceapa"],desc:"Pasează fasolea fiartă cu usturoi pisat, puțin ulei și sare, apoi pune deasupra ceapă călită aurie cu boia dulce."},
-{t:"Paste rapide cu ton, roșii și usturoi",time:"15 min",tags:["rapid"],ing:["paste","ton","rosii","usturoi"],desc:"Fierbe pastele, iar separat încălzește tonul cu roșii tăiate cuburi și usturoi 4 minute; amestecă totul cu busuioc sau pătrunjel."},
-{t:"Dovlecei pane sau la cuptor cu mujdei",time:"25 min",tags:["post","buget"],ing:["dovlecel","malai","usturoi"],desc:"Taie dovlecelul rondele, trece-l prin făină/mălai și rumenește-l; servește-l cald cu mujdei de usturoi."},
-{t:"Pilaf de orez cu piept de pui și ciuperci",time:"30 min",tags:["buget"],ing:["orez","pui","ciuperci","ceapa"],desc:"Călește ceapa, ciupercile și bucățile de pui, adaugă orezul spălat și apă caldă (1 parte orez la 3 părți apă) și fierbe acoperit."},
-{t:"Clătite pufoase cu brânză dulce sau gem",time:"20 min",tags:["rapid","buget"],ing:["malai","ou","branza","smantana"],desc:"Prepară un aluat subțire din făină, ouă, apă minerală și un praf de sare; umple clătitele cu brânză amestecată cu smântână."},
-{t:"Tocăniță de cartofi cu ardei și usturoi (de post)",time:"30 min",tags:["post","buget"],ing:["cartofi","ceapa","ardei","usturoi","rosii"],desc:"Călește ceapa și ardeiul, adaugă cartofii cuburi, roșiile și apă cât să-i acopere; la final pune usturoi pisat și pătrunjel."},
-{t:"Lipie crocantă la tigaie cu pui, brânză și legume",time:"12 min",tags:["rapid"],ing:["paine","pui","branza","rosii","ardei"],desc:"Umple o lipie cu fâșii de pui gătit, brânză rasă, roșii și ardei, îndoaie-o și rumenește-o 2 minute pe fiecare parte în tigaie."},
-{t:"Supă cremă rapidă de ciuperci cu crutoane",time:"25 min",tags:["post","buget"],ing:["ciuperci","cartofi","ceapa","usturoi","paine"],desc:"Fierbe ciupercile cu un cartof, ceapă și usturoi, pasează-le fin și servește supa cu cubulețe de pâine prăjită."},
-
-      {
-        title: "Omletă țărănească la tigaie",
-        time: "12 min",
-        tags: ["rapid", "buget"],
-        ing: ["oua", "branza", "rosii", "ceapa"],
-        steps: "Călește ceapa tocată 2 minute, adaugă ouăle bătute cu brânză rasă și servește cu roșii proaspete."
-      },
-      {
-        title: "Cartofi țărănești cu usturoi și boia",
-        time: "25 min",
-        tags: ["post", "buget"],
-        ing: ["cartofi", "ceapa", "usturoi", "ardei"],
-        steps: "Fierbe cartofii cuburi 10 min, apoi rumenește-i în tigaie cu ceapă, ardei, usturoi zdrobit și verdeață."
-      },
-      {
-        title: "Paste cremoase cu pui și ciuperci",
-        time: "20 min",
-        tags: ["rapid"],
-        ing: ["paste", "pui", "ciuperci", "smantana", "usturoi"],
-        steps: "Fierbe pastele. Rumenește cubulețele de pui cu ciupercile și usturoiul, adaugă smântâna și amestecă totul."
-      },
-      {
-        title: "Tocăniță rapidă de ciuperci cu mămăliguță",
-        time: "20 min",
-        tags: ["post", "buget"],
-        ing: ["ciuperci", "ceapa", "usturoi", "rosii", "faina"],
-        steps: "Călește ceapa și ciupercile feliate, adaugă roșii cuburi și usturoi. Servește lângă o mămăligă caldă."
-      },
-      {
-        title: "Salată consistentă cu ton, fasole și ceapă roșie",
-        time: "10 min",
-        tags: ["rapid", "buget"],
-        ing: ["ton", "fasole", "ceapa", "rosii"],
-        steps: "Scurge tonul și fasolea, amestecă-le cu roșii cuburi, ceapă fină, ulei de măsline și zeamă de lămâie."
-      },
-      {
-        title: "Mămăligă cu brânză și smântână (MBS)",
-        time: "15 min",
-        tags: ["rapid", "buget"],
-        ing: ["faina", "branza", "smantana", "oua"],
-        steps: "Fierbe mălaiul în apă cu sare 10 minute, așază straturi cu brânză și smântână, iar deasupra pune un ou ochi."
-      },
-      {
-        title: "Pilaf de orez cu legume la tigaie",
-        time: "25 min",
-        tags: ["post", "buget"],
-        ing: ["orez", "ceapa", "ardei", "ciuperci"],
-        steps: "Călește ceapa, ardeiul și ciupercile, adaugă orezul spălat și apă caldă (1:3), apoi lasă la foc mic 15 minute."
-      },
-      {
-        title: "Dovlecei pane sau la cuptor cu usturoi",
-        time: "20 min",
-        tags: ["post", "buget"],
-        ing: ["dovlecel", "faina", "usturoi", "rosii"],
-        steps: "Taie dovlecelul rondele, dă-l prin făină cu sare și rumenește-l. Servește cu mujdei de usturoi și roșii."
-      },
-      {
-        title: "Frigănele sărate cu brânză rasă",
-        time: "12 min",
-        tags: ["rapid", "buget"],
-        ing: ["paine", "oua", "branza", "rosii"],
-        steps: "Trece feliile de pâine prin ou bătut cu brânză rasă, rumenește-le pe ambele părți și servește cu roșii."
-      },
-      {
-        title: "Varză călită rapidă la tigaie",
-        time: "25 min",
-        tags: ["post", "buget"],
-        ing: ["varza", "ceapa", "rosii", "ardei"],
-        steps: "Călește ceapa și ardeiul, adaugă varza fideluță cu sare și piper, iar spre final pune roșii și cimbru."
-      },
-      {
-        title: "Piept de pui la tigaie cu sos de roșii și usturoi",
-        time: "18 min",
-        tags: ["rapid"],
-        ing: ["pui", "rosii", "usturoi", "ceapa"],
-        steps: "Rumenește feliile de piept de pui, apoi fierbe-le 8 minute în sos de roșii cu ceapă și usturoi."
-      },
-      {
-        title: "Iahnie rapidă de fasole boabe",
-        time: "15 min",
-        tags: ["rapid", "post", "buget"],
-        ing: ["fasole", "ceapa", "rosii", "usturoi"],
-        steps: "Călește ceapa și usturoiul, adaugă sos de roșii, cimbru și fasolea din conservă, apoi lasă să scadă 8 minute."
-      }
-    ];
-
-    let selectedIngs = new Set();
-    let activeFilter = "toate";
-    let highlightedTitle = "";
-
-    const ingGrid = document.getElementById("ingGrid");
-    const recipesGrid = document.getElementById("recipesGrid");
-    const selectedCount = document.getElementById("selectedCount");
-    const toastEl = document.getElementById("toast");
-
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.style.display = "block";
-      clearTimeout(window._t);
-      window._t = setTimeout(() => { toastEl.style.display = "none"; }, 2400);
+        <div class="ractions">
+          <a href="https://api.whatsapp.com/send?text=${waText}" target="_blank" rel="noopener">📲 Listă WhatsApp</a>
+          <button type="button" onclick="copyRecipe('${r.t.replace(/'/g, "\'")}', '${r.desc.replace(/'/g, "\'")}', this)">📋 Copiază</button>
+        </div>
+      </article>`;
+    } else {
+      return `<article class="rcard locked" ${highlightTitle === r.t ? 'style="outline:3px solid #ea580c;"' : ''}>
+        <div>
+          <div class="rtop"><span class="rtime">⏱️ ${r.time}</span><span class="rmatch">🔒 Colecția Extinsă</span></div>
+          <h3>${r.t}</h3>
+          <div class="rtags">${tagsHtml}</div>
+          <p class="rdesc">Rețetă inclusă în Colecția Extinsă (42 rețete). Deblochează mai jos pentru modul complet de preparare și lista pe WhatsApp.</p>
+        </div>
+        <div class="ractions">
+          <a href="#vipSection">🔓 Deblochează (3 EUR)</a>
+        </div>
+      </article>`;
     }
+  }).join("");
+}
 
-    function renderIngredients() {
-      ingGrid.innerHTML = "";
-      INGREDIENTS.forEach(item => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "ing-btn" + (selectedIngs.has(item.id) ? " active" : "");
-        btn.textContent = item.label;
-        btn.onclick = () => {
-          if (selectedIngs.has(item.id)) selectedIngs.delete(item.id);
-          else selectedIngs.add(item.id);
-          highlightedTitle = "";
-          renderIngredients();
-          renderRecipes();
-        };
-        ingGrid.appendChild(btn);
-      });
-      selectedCount.textContent = selectedIngs.size + (selectedIngs.size === 1 ? " selectat" : " selectate");
-    }
+function surpriseMe() {
+  const list = getFiltered();
+  if (!list.length) return;
+  const pick = list[Math.floor(Math.random() * list.length)];
+  renderRecipes(pick.t);
+  const el = Array.from(document.querySelectorAll(".rcard h3")).find(h => h.textContent === pick.t);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
 
-    function getIngName(id) {
-      const found = INGREDIENTS.find(x => x.id === id);
-      return found ? found.label : id;
-    }
-
-    function renderRecipes() {
-      let list = RECIPES.filter(r => activeFilter === "toate" || r.tags.includes(activeFilter));
-
-      list = list.map(r => {
-        const haveCount = r.ing.filter(i => selectedIngs.has(i)).length;
-        return { ...r, haveCount };
-      });
-
-      if (selectedIngs.size > 0) {
-        list.sort((a, b) => b.haveCount - a.haveCount);
-      }
-
-      recipesGrid.innerHTML = "";
-      list.forEach(r => {
-        const missing = r.ing.filter(i => !selectedIngs.has(i)).map(getIngName);
-        const card = document.createElement("article");
-        card.className = "recipe-card" + (r.title === highlightedTitle ? " highlight" : "");
-
-        const ingHtml = r.ing.map(id => {
-          const have = selectedIngs.has(id);
-          return `<span class="ing-chip ${have ? "have" : ""}">${have ? "✅ " : ""}${getIngName(id)}</span>`;
-        }).join("");
-
-        const waText = encodeURIComponent(
-          `🍳 Idee din „Ce gătim azi??”: *${r.title}* (${r.time})
-` +
-          (missing.length ? `🛒 De cumpărat: ${missing.join(", ")}
-` : `✅ Avem toate ingredientele!
-`) +
-          `📝 Mod de preparare: ${r.steps}`
-        );
-
-        card.innerHTML = `
-          <div>
-            <div class="recipe-top">
-              <span class="recipe-tag">⏱ ${r.time}</span>
-              <span class="match-pill">${r.haveCount}/${r.ing.length} în casă</span>
-            </div>
-            <h3>${r.title}</h3>
-            <div class="ing-list">${ingHtml}</div>
-            <p class="recipe-steps">${r.steps}</p>
-          </div>
-          <div class="recipe-actions">
-            <a class="btn-wa" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener">📲 Listă WhatsApp</a>
-            <button type="button" class="btn-copy">📋 Copiază</button>
-          </div>
-        `;
-
-        card.querySelector(".btn-copy").onclick = () => {
-          const plain = `${r.title} (${r.time}) — Ingrediente: ${r.ing.map(getIngName).join(", ")}. Preparare: ${r.steps}`;
-          navigator.clipboard.writeText(plain).then(() => showToast("Rețeta a fost copiată!"));
-        };
-
-        recipesGrid.appendChild(card);
-      });
-    }
-
-    document.getElementById("clearIngBtn").onclick = () => {
-      selectedIngs.clear();
-      highlightedTitle = "";
-      renderIngredients();
-      renderRecipes();
-      showToast("Frigiderul a fost resetat!");
-    };
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        highlightedTitle = "";
-        renderRecipes();
-      };
-    });
-
-    document.getElementById("surpriseBtn").onclick = () => {
-      const pool = RECIPES.filter(r => activeFilter === "toate" || r.tags.includes(activeFilter));
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      highlightedTitle = pick.title;
-      renderRecipes();
-      const el = document.querySelector(".recipe-card.highlight");
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-      showToast("🎲 Sugestie: " + pick.title);
-    };
-
-    const themeBtn = document.getElementById("themeToggle");
-    if (localStorage.getItem("cga_dark") === "1") {
-      document.body.classList.add("dark");
-      themeBtn.textContent = "☀️ Mod Luminos";
-    }
-    themeBtn.onclick = () => {
-      document.body.classList.toggle("dark");
-      const isDark = document.body.classList.contains("dark");
-      localStorage.setItem("cga_dark", isDark ? "1" : "0");
-      themeBtn.textContent = isDark ? "☀️ Mod Luminos" : "🌙 Mod Întunecat";
-    };
-
-    const pageUrl = encodeURIComponent(window.location.href);
-    const shareMsg = encodeURIComponent("🍳 Nu știi ce să gătești azi? Bifează ce ai în frigider și primești idei rapide + listă pe WhatsApp: ");
-    document.getElementById("shareWa").href = "https://wa.me/?text=" + shareMsg + pageUrl;
-    document.getElementById("shareFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + pageUrl;
-    document.getElementById("copyPageBtn").onclick = () => {
-      navigator.clipboard.writeText(window.location.href).then(() => showToast("Link-ul paginii a fost copiat!"));
-    };
-
-    renderIngredients();
+function unlockWithCode() {
+  const val = document.getElementById("vipCodeInput").value.trim().toUpperCase();
+  if (val === "BUCATAR80X") {
+    isUnlocked = true;
+    localStorage.setItem("gatim_vip", "1");
+    document.getElementById("statusPill").textContent = "✅ Colecția Extinsă Activă — Toate cele 42 de rețete sunt deblocate!";
+    document.getElementById("vipSection").style.display = "none";
     renderRecipes();
-  </script>
+  } else {
+    alert("Cod incorect. După plata de 3 EUR prin PayPal se activează automat sau poți introduce codul primit.");
+  }
+}
+
+function copyRecipe(t, d, btn) {
+  navigator.clipboard.writeText(`${t} — ${d} (ce-gatim-azi.vercel.app)`);
+  const old = btn.textContent; btn.textContent = "✅ Copiat!";
+  setTimeout(() => btn.textContent = old, 1800);
+}
+
+function copyPageLink(btn) {
+  navigator.clipboard.writeText("https://ce-gatim-azi.vercel.app");
+  const old = btn.textContent; btn.textContent = "✅ Link copiat!";
+  setTimeout(() => btn.textContent = old, 1800);
+}
+
+function toggleDark() {
+  document.body.classList.toggle("dark");
+  localStorage.setItem("gatim_dark", document.body.classList.contains("dark") ? "1" : "0");
+}
+
+init();
+</script>
 </body>
 </html>
